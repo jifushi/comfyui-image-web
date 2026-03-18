@@ -1,6 +1,4 @@
-# FlaskProject-v2
-
-图像生成与内容管理后端（Flask） + 前端示例（Vite + Vue）。
+# Comfyui-Flask-web后端项目文档
 
 ## 概览
 此仓库提供基于 Flask 的后端服务，包含图像生成（通过 ComfyUI 或其它服务）、仓库管理、社区/搜索/用户等接口；并自带一个前端示例在 `my-frontend/`。项目使用 SQLAlchemy 管理数据库模型迁移。
@@ -12,11 +10,7 @@
 - `extensions.py`：全局扩展（db, migrate 等）。
 - `model.py`：ORM 模型定义。
 - `blueprints/`：按功能拆分的路由模块（image_gen、user、search、repository、community）。
-- `api_json/`：建议放置与 ComfyUI 工作流 JSON，以及用于前端/测试的 API 示例 JSON。
-- `migrations/`：Alembic 迁移脚本。
-- `datasets/`：示例图片与文本数据，用于本地开发与测试。
 - `my-frontend/`：前端示例（Vite + Vue）。
-- `utils/comfyui.py`：与 ComfyUI 交互的工具函数（已修改为优先读取根目录 `config.yaml` 的 `comfyui` 配置或环境变量 `COMFYUI_BASE_URL`）。
 
 ## 快速配置与本地启动（Windows PowerShell）
 
@@ -54,16 +48,6 @@ comfyui:
 CREATE DATABASE IF NOT EXISTS yourdbname CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-4. 初始化mysql数据库
-
-文件夹中的db_backup.sql，是我打包的数据库数据，现在需要将该数据包加载到刚才创建的`yourdbname`中，使用命令
-
-```bash
-mysql -u root -p --default-character-set=utf8mb4 yourdbname < db_backup.sql文件绝对路径
-#示例：
-mysql -u root -p --default-character-set=utf8mb4 flask_test < D:/mySQL/db_backup.sql
-```
-
 5. 启动后端（开发环境）
 
 ```powershell
@@ -92,9 +76,3 @@ npm run serve
 - 如果前端无法调用后端：检查 CORS 设置（`app.py` 中已配置允许 `http://localhost:8080`），确认端口与地址匹配。
 - ComfyUI 交互异常：确认 `comfyui` 服务已启动并且 `base_url` 可从浏览器或 `curl` 访问。
 
-## 贡献与下一步建议
-
-如果你希望，我可以：
-- 自动在 `api_json/` 下创建一个 `comfyui_workflow.json` 示例文件；
-- 或帮你修改 `config.py` / `migrations/env.py`，使 Alembic 能直接读取 `config.yaml` 的数据库 URI；
-- 或直接把当前生成的 `README.md` 写入仓库（已完成）。
