@@ -1,0 +1,17 @@
+mysql:
+  host: localhost
+  port: 3306
+  username: root
+  password: root123
+  database: flask_test
+flask:
+  secret_key: "d3b07384d113edec49eaa6238ad5ff00-32-chars-minimum-here"
+  debug: true
+session:
+  type: "filesystem"
+  permanent: true
+  use_signer: true
+  lifetime: 604800
+
+comfyui:
+  base_url: "http://127.0.0.1:8000"  # ComfyUI 服务地址，部署到自己的服务器后请修改为自己的地址
